@@ -1,0 +1,28 @@
+# APT-Pakete
+
+Signierte Paketquelle für eigene Projekte, derzeit für Raspberry Pi OS 13
+(Trixie, armhf). Die Pakete werden in ihren Projekten gebaut und dort als
+Release veröffentlicht. Hier stehen nur Liste, Index und Signatur.
+
+| Paket | Projekt |
+|---|---|
+| `ttyebus-dkms` | [ttyebus](https://github.com/DanielKnoop/ttyebus) |
+
+## Einrichten
+
+```sh
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSL https://danielknoop.github.io/apt/danielknoop.gpg -o /etc/apt/keyrings/danielknoop.gpg
+sudo curl -fsSL https://danielknoop.github.io/apt/danielknoop.sources -o /etc/apt/sources.list.d/danielknoop.sources
+sudo apt update
+```
+
+## Paket aufnehmen
+
+1. Paket im eigenen Projekt bauen und als Release veröffentlichen.
+2. Prüfsumme und Adresse in `pakete.txt` eintragen.
+3. Nach dem Push auf `main` baut und signiert der Workflow den Index.
+
+`bauen.sh` bricht bei falscher Prüfsumme, doppelter Version oder fremder
+Architektur ab. Der Schlüssel liegt als `APT_SIGNING_KEY` in der Umgebung
+`apt-signing` und ist nur für `main` freigegeben.

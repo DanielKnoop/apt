@@ -1,0 +1,2 @@
+# SHA-256 und Adresse je Paket. Neue Version: Zeile ergänzen oder ersetzen.
+3ed00069c13f0b72577e0e9ca577545356f8ce9022c0791e1323369bb56ccb38  https://danielknoop.github.io/ttyebus/pool/main/ttyebus-dkms_2.0~dev2_all.deb
