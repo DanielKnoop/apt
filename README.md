@@ -7,6 +7,8 @@ Release veröffentlicht. Hier stehen nur Liste, Index und Signatur.
 | Paket | Geeignet für | Projekt |
 |---|---|---|
 | `ttyebus-dkms` | Zero W mit rpi-v6-Kernel | [ttyebus](https://github.com/DanielKnoop/ttyebus) |
+| `ttyebus-gpio-dkms` | Vorabversion, Zero W mit Kernel 6.18.65+rpt-rpi-v6 | [ttyebus](https://github.com/DanielKnoop/ttyebus/tree/dev/gpio-telegramm/gpio) |
+| `ebusd-weishaupt` | Vorabversion, 32 Bit ab ARMv6 | [ebusd](https://github.com/DanielKnoop/ebusd/tree/dev/ttyebus-gpio-telegramm) |
 
 ## Einrichten
 
@@ -16,6 +18,8 @@ sudo curl -fsSL https://danielknoop.github.io/apt/danielknoop.gpg -o /etc/apt/ke
 sudo curl -fsSL https://danielknoop.github.io/apt/danielknoop.sources -o /etc/apt/sources.list.d/danielknoop.sources
 sudo apt update
 ```
+
+Fingerabdruck des Schlüssels: `C30A 944C A20F 3B39 547E C0C3 DB7B 5C74 7941 B454`
 
 ## Paket aufnehmen
 
