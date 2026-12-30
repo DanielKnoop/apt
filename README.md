@@ -8,7 +8,7 @@ Release veröffentlicht. Hier stehen nur Liste, Index und Signatur.
 |---|---|---|
 | `ttyebus-dkms` | Zero W mit rpi-v6-Kernel | [ttyebus](https://github.com/DanielKnoop/ttyebus) |
 | `ttyebus-gpio-dkms` | Vorabversion, Zero W mit Kernel 6.18.65+rpt-rpi-v6 | [ttyebus](https://github.com/DanielKnoop/ttyebus/tree/dev/gpio-telegramm/gpio) |
-| `ebusd-weishaupt` | Vorabversion, 32 Bit ab ARMv6 | [ebusd](https://github.com/DanielKnoop/ebusd/tree/dev/ttyebus-gpio-telegramm) |
+| `ebusd-weishaupt` | Vorabversion, 32 Bit ab ARMv6 und 64 Bit | [ebusd](https://github.com/DanielKnoop/ebusd/tree/dev/ttyebus-gpio-telegramm) |
 
 ## Einrichten
 
