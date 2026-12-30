@@ -2,5 +2,4 @@ Types: deb
 URIs: https://danielknoop.github.io/apt/
 Suites: trixie
 Components: main
-Architectures: armhf
 Signed-By: /etc/apt/keyrings/danielknoop.gpg

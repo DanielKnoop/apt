@@ -5,8 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 liste=${1:-pakete.txt}
 test ! -e site
-index=site/dists/trixie/main/binary-armhf
-mkdir -p site/pool/main "$index"
+archs="armhf arm64"
+mkdir -p site/pool/main
 while read -r summe url; do
     [[ -n $summe && $summe != \#* ]] || continue
     [[ $summe =~ ^[0-9a-f]{64}$ ]]
@@ -16,23 +16,29 @@ while read -r summe url; do
     paket=$(dpkg-deb -f "$datei" Package)
     version=$(dpkg-deb -f "$datei" Version)
     arch=$(dpkg-deb -f "$datei" Architecture)
-    [[ $arch == all || $arch == armhf ]]
+    [[ " all $archs " == *" $arch "* ]]
     ziel=site/pool/main/${paket}_${version#*:}_${arch}.deb
     test ! -e "$ziel"
     install -m644 "$datei" "$ziel"
     rm "$datei"
     echo "$paket $version $arch"
 done <"$liste"
-(cd site && apt-ftparchive packages pool >"${index#site/}/Packages")
-grep -q '^Package: ' "$index/Packages"
-gzip -n -9k "$index/Packages"
+for arch in $archs; do
+    index=dists/trixie/main/binary-$arch
+    mkdir -p "site/$index"
+    # Enthält auch die Pakete mit Architektur all.
+    (cd site && apt-ftparchive --arch "$arch" packages pool >"$index/Packages")
+    grep -q '^Package: ' "site/$index/Packages"
+    gzip -n -9k "site/$index/Packages"
+done
 o=APT::FTPArchive::Release
 (cd site && apt-ftparchive -o $o::Origin=DanielKnoop -o $o::Label=DanielKnoop -o $o::Suite=trixie \
-    -o $o::Codename=trixie -o $o::Architectures=armhf -o $o::Components=main release dists/trixie) >Release
+    -o $o::Codename=trixie -o $o::Architectures="$archs" -o $o::Components=main release dists/trixie) >Release
 mv Release site/dists/trixie/
 cp danielknoop.gpg danielknoop.sources site/
 {
     cat index.html
-    awk '/^Package:/{p=$2} /^Version:/{print "<li><code>" p "</code> " $2 "</li>"}' "$index/Packages"
+    awk '/^Package:/{p=$2} /^Architecture:/{a=$2} /^Version:/{v=$2} /^$/{print "<li><code>" p "</code> " v " (" a ")</li>"}' \
+        site/dists/trixie/main/binary-*/Packages | sort -u
     echo '</ul>'
 } >site/index.html

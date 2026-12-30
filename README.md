@@ -1,12 +1,12 @@
 # APT-Pakete
 
-Signierte Paketquelle für eigene Projekte, derzeit für Raspberry Pi OS 13
-(Trixie, armhf). Die Pakete werden in ihren Projekten gebaut und dort als
+Signierte Paketquelle für eigene Projekte, für Raspberry Pi OS 13
+(Trixie) mit 32 Bit (armhf) und 64 Bit (arm64). Die Pakete werden in ihren Projekten gebaut und dort als
 Release veröffentlicht. Hier stehen nur Liste, Index und Signatur.
 
-| Paket | Projekt |
-|---|---|
-| `ttyebus-dkms` | [ttyebus](https://github.com/DanielKnoop/ttyebus) |
+| Paket | Geeignet für | Projekt |
+|---|---|---|
+| `ttyebus-dkms` | Zero W mit rpi-v6-Kernel | [ttyebus](https://github.com/DanielKnoop/ttyebus) |
 
 ## Einrichten
 
