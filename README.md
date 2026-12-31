@@ -7,7 +7,7 @@ Release veröffentlicht. Hier stehen nur Liste, Index und Signatur.
 | Paket | Geeignet für | Projekt |
 |---|---|---|
 | `ttyebus-dkms` | Zero W mit rpi-v6-Kernel | [ttyebus](https://github.com/DanielKnoop/ttyebus) |
-| `ttyebus-gpio-dkms` | Vorabversion, Zero W mit Kernel 6.18.65+rpt-rpi-v6 | [ttyebus](https://github.com/DanielKnoop/ttyebus/tree/dev/gpio-telegramm/gpio) |
+| `ttyebus-gpio-dkms` | Vorabversion, Zero 2 W mit Kernel 6.18.65+rpt-rpi-v7, Zero W mit 6.18.65+rpt-rpi-v6 (0.5 dort nicht erprobt) | [ttyebus](https://github.com/DanielKnoop/ttyebus/tree/dev/gpio-telegramm/gpio) |
 | `ebusd-weishaupt` | Vorabversion, 32 Bit ab ARMv6 und 64 Bit | [ebusd](https://github.com/DanielKnoop/ebusd/tree/dev/ttyebus-gpio-telegramm) |
 
 ## Einrichten

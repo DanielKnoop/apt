@@ -1,5 +1,5 @@
 # SHA-256 und Adresse je Paket. Neue Version: Zeile ergänzen oder ersetzen.
 3ed00069c13f0b72577e0e9ca577545356f8ce9022c0791e1323369bb56ccb38  https://github.com/DanielKnoop/ttyebus/releases/download/v2.0-dev2/ttyebus-dkms_2.0.dev2_all.deb
-96b37ca088175059c04836f2bb9ee8c21fe13c1d88ce108d3ce73f59fa748994  https://github.com/DanielKnoop/ttyebus/releases/download/gpio-v0.4/ttyebus-gpio-dkms_0.4_all.deb
+408a989a3d7dfc1a5770635511a08afc3d5cce1f025570482ac7cb68e07d9ab7  https://github.com/DanielKnoop/ttyebus/releases/download/gpio-v0.5/ttyebus-gpio-dkms_0.5_all.deb
 91d2768581d809ec92de8a1d9f816f912e93de5997fa2c7c0a0cb216d9599557  https://github.com/DanielKnoop/ebusd/releases/download/deb-26.1-weishaupt.3-gpio1/ebusd-weishaupt_26.1%2Bweishaupt.3%2Bgpio1-1.rpi13%2B1_armhf.deb
 ecb8f95f3da2f10b442a14ca3b8ec3c2f6dfcb48e11b57e4d8e0c867b0e032ee  https://github.com/DanielKnoop/ebusd/releases/download/deb-26.1-weishaupt.3-gpio1-arm64/ebusd-weishaupt_26.1%2Bweishaupt.3%2Bgpio1-1.rpi13%2B1_arm64.deb
